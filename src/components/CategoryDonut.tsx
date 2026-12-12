@@ -1,3 +1,4 @@
+import { CategoryIcon } from './CategoryIcon';
 import { useMemo, useState } from 'react';
 import { Cell, Pie, PieChart } from 'recharts';
 import { CATEGORIES } from '../constants/categories';
@@ -24,6 +25,9 @@ export function CategoryDonut() {
   );
   const data = CATEGORIES.filter((c) => byCat[c.id] > 0).map((c) => ({ ...c, value: byCat[c.id] }));
   const total = data.reduce((s, d) => s + d.value, 0);
+  // Categories where refunds outweigh spending: no slice, but listed so the centre matches "Total spent".
+  const credits = CATEGORIES.filter((c) => byCat[c.id] < 0).map((c) => ({ ...c, value: byCat[c.id] }));
+  const net = total + credits.reduce((s, d) => s + d.value, 0);
   const focus = data.find((d) => d.id === active);
   const open = (cat: string) => navigate(`/t/${trip.id}/activity?cat=${cat}`);
   const pct = (v: number) => `${Math.round((v / total) * 100)}%`;
@@ -81,7 +85,7 @@ export function CategoryDonut() {
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
               {focus ? (
                 <>
-                  <span className="text-2xl">{focus.emoji}</span>
+                  <CategoryIcon id={focus.id} size={36} className="float" />
                   <span className="text-xs font-semibold text-muted">
                     {focus.label} · {pct(focus.value)}
                   </span>
@@ -90,7 +94,7 @@ export function CategoryDonut() {
               ) : (
                 <>
                   <span className="text-xs font-semibold text-muted">{view === 'total' ? 'Total' : 'Share'}</span>
-                  <span className="font-display text-2xl font-semibold tabular-nums">{formatMoney(total, fx.home, { hideCents: true })}</span>
+                  <span className="font-display text-2xl font-semibold tabular-nums">{formatMoney(net, fx.home, { hideCents: true })}</span>
                 </>
               )}
             </div>
@@ -105,11 +109,26 @@ export function CategoryDonut() {
                   className={`flex min-h-12 w-full items-center gap-3 rounded-2xl px-2 py-1 text-left transition ${active === d.id ? 'bg-soft' : ''}`}
                 >
                   <IconTile color={d.color} light={d.light} size={34}>
-                    {d.emoji}
+                    <CategoryIcon id={d.id} size={24} />
                   </IconTile>
                   <span className="flex-1 font-semibold">{d.label}</span>
                   <span className="font-semibold tabular-nums">{formatMoney(d.value, fx.home)}</span>
                   <span className="w-10 text-right text-sm text-muted tabular-nums">{pct(d.value)}</span>
+                </button>
+              </li>
+            ))}
+            {credits.map((d) => (
+              <li key={d.id}>
+                <button
+                  onClick={() => open(d.id)}
+                  className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-2 py-1 text-left transition"
+                >
+                  <IconTile color={d.color} light={d.light} size={34}>
+                    <CategoryIcon id={d.id} size={24} />
+                  </IconTile>
+                  <span className="flex-1 font-semibold">{d.label}</span>
+                  <span className="font-semibold text-lent tabular-nums">−{formatMoney(-d.value, fx.home)}</span>
+                  <span className="w-10 text-right text-xs text-muted">refund</span>
                 </button>
               </li>
             ))}

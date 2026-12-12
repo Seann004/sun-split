@@ -16,12 +16,12 @@ test('add an expense, delete it, undo', async ({ page }) => {
   await expect(page.getByText('Expense added')).toBeVisible();
 
   await page.getByRole('button', { name: 'Activity' }).click();
-  const row = page.getByText('Food', { exact: true }).first();
+  const row = page.getByRole('button', { name: /Food You paid ¥1,500/ });
   await row.click();
   await page.getByRole('button', { name: 'Delete' }).click();
   await expect(page.getByText('Deleted')).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(page.getByText('Food', { exact: true }).first()).toBeVisible();
+  await expect(row).toBeVisible();
 });
 
 test('settle up brings the balance to all square', async ({ page }) => {

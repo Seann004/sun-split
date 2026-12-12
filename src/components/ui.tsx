@@ -83,7 +83,7 @@ export function Chip(props: { active: boolean; onClick: () => void; children: Re
   return (
     <button
       onClick={props.onClick}
-      className={`min-h-9 shrink-0 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition ${
+      className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition ${
         props.active ? 'btn-primary' : 'btn-3d bg-card text-ink'
       }`}
     >

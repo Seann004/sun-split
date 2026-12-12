@@ -17,7 +17,7 @@ const trip = {
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({
-    projectId: 'demo-splitter',
+    projectId: 'demo-sunsplit',
     firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 },
   });
 });

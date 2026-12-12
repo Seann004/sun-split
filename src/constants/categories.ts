@@ -13,7 +13,8 @@ export interface Category {
 /**
  * Fixed order, never cycled. Colours checked with the dataviz validator
  * (light #FFFAE4 and dark #1B2422 surfaces). Adjacent green/red is 7.8 ΔE
- * under protanopia, so slices always carry a gap, an emoji and a text label.
+ * under protanopia, so slices always carry a gap, an icon and a text label.
+ * Icons: public/categories/*.webp from Fluent Emoji 3D (MIT, Microsoft). `emoji` is the plain-text fallback.
  */
 export const CATEGORIES: Category[] = [
   { id: 'food', label: 'Food', emoji: '🍜', color: '#E24B2A', light: '#F4845F', hint: 'Meals, cafés, konbini, drinks' },

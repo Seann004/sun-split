@@ -1,3 +1,4 @@
+import { CategoryIcon } from '../components/CategoryIcon';
 import { useEffect, useMemo, useState } from 'react';
 import { ExpenseRow, SettlementRow } from '../components/ExpenseRow';
 import { Chip, inputCls } from '../components/ui';
@@ -59,7 +60,8 @@ export function Activity({ initialCat }: { initialCat: string | null }) {
         </Chip>
         {CATEGORIES.map((c) => (
           <Chip key={c.id} active={cat === c.id} onClick={() => setCat(cat === c.id ? null : c.id)}>
-            {c.emoji} {c.label}
+            <CategoryIcon id={c.id} size={18} />
+            {c.label}
           </Chip>
         ))}
       </div>

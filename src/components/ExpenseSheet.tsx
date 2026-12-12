@@ -1,3 +1,4 @@
+import { CategoryIcon } from './CategoryIcon';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, categoryOf } from '../constants/categories';
 import { useTripData } from '../hooks/useTripData';
@@ -210,7 +211,7 @@ export function ExpenseSheet({ expense, onClose }: { expense?: Expense; onClose:
               key={c.id}
               type="button"
               onClick={() => setCategory(c.id)}
-              title={c.hint}
+              aria-pressed={on}
               className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-bold transition-all duration-200 ${
                 on ? '-translate-y-0.5 text-white' : 'btn-3d bg-card'
               }`}
@@ -223,7 +224,7 @@ export function ExpenseSheet({ expense, onClose }: { expense?: Expense; onClose:
                   : undefined
               }
             >
-              <span className={`text-2xl transition-transform ${on ? 'scale-110' : ''}`}>{c.emoji}</span>
+              <CategoryIcon id={c.id} size={30} className={`transition-transform duration-300 ${on ? 'float scale-110' : ''}`} />
               {c.label}
             </button>
           );

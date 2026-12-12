@@ -2,6 +2,8 @@
 
 *share the sunrise, split the bill*
 
+**Live:** https://sunsplit.vercel.app
+
 <p>
   <img src="docs/home-light.png" width="200" alt="Home screen with sunrise balance card">
   <img src="docs/home-dark.png" width="200" alt="Home screen in dark mode">

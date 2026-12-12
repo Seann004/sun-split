@@ -61,22 +61,45 @@ export function TripDataProvider(props: {
   const [expMeta, setExpMeta] = useState<SnapMeta | null>(null);
   const [setMeta, setSetMeta] = useState<SnapMeta | null>(null);
   const online = useOnline();
+  // A listener that errors (e.g. the trip isn't confirmed on the server yet) stops for good; resubscribe.
+  const [expTry, setExpTry] = useState(0);
+  const [setTry, setSetTry] = useState(0);
 
   useEffect(() => {
-    const log = (e: Error) => console.error(e);
-    const a = store.watchExpenses((xs, m) => {
-      setExpenses(xs);
-      setExpMeta(m);
-    }, log);
-    const b = store.watchSettlements((xs, m) => {
-      setSettlements(xs);
-      setSetMeta(m);
-    }, log);
+    let timer: number | undefined;
+    const stop = store.watchExpenses(
+      (xs, m) => {
+        setExpenses(xs);
+        setExpMeta(m);
+      },
+      (e) => {
+        console.warn('expenses listener, retrying', e);
+        timer = window.setTimeout(() => setExpTry((n) => n + 1), Math.min(1000 * 2 ** expTry, 30000));
+      },
+    );
     return () => {
-      a();
-      b();
+      stop();
+      window.clearTimeout(timer);
     };
-  }, [store]);
+  }, [store, expTry]);
+
+  useEffect(() => {
+    let timer: number | undefined;
+    const stop = store.watchSettlements(
+      (xs, m) => {
+        setSettlements(xs);
+        setSetMeta(m);
+      },
+      (e) => {
+        console.warn('settlements listener, retrying', e);
+        timer = window.setTimeout(() => setSetTry((n) => n + 1), Math.min(1000 * 2 ** setTry, 30000));
+      },
+    );
+    return () => {
+      stop();
+      window.clearTimeout(timer);
+    };
+  }, [store, setTry]);
 
   const value = useMemo<TripData>(
     () => ({

@@ -104,7 +104,7 @@ export function BalanceCard() {
           onClick={() => openSheet({ kind: 'settle', transfer: mine })}
           className="min-h-12 w-full rounded-2xl bg-[#fffae4]/90 font-bold text-[#0f1616] shadow-[0_1px_0_#fff_inset,0_4px_0_rgba(30,45,35,.55),0_10px_20px_-8px_rgba(0,0,0,.45)] backdrop-blur transition active:translate-y-[3px] active:shadow-[0_1px_0_#fff_inset,0_1px_0_rgba(30,45,35,.55)]"
         >
-          Settle up
+          {transfers.length ? 'Settle up' : 'Record a payment'}
         </button>
       </div>
     </div>

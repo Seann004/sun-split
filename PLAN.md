@@ -203,7 +203,7 @@ Under the amount, show live preview: "Each pays ¥600 (RM18.30)".
 ## 8. PWA setup
 
 - `vite-plugin-pwa` with `registerType: "autoUpdate"`
-- Manifest: name "Japan Splitter", short_name "Splitter", `display: "standalone"`, theme colour indigo, background off white
+- Manifest: name "Sunsplit", short_name "Sunsplit", `display: "standalone"`, theme colour sun gold (#F7C873), background sand (#F6E9CC)
 - Icons: 192, 512, maskable 512, plus `apple-touch-icon` 180x180 (simple torii or yen coin icon)
 - iOS meta tags: `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`
 - Service worker caches app shell so the app opens with no signal

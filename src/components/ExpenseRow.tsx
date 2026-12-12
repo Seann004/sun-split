@@ -1,3 +1,4 @@
+import { CategoryIcon } from './CategoryIcon';
 import { categoryOf } from '../constants/categories';
 import { useTripData } from '../hooks/useTripData';
 import { expenseEffect, homeView } from '../lib/balance';
@@ -26,7 +27,7 @@ export function ExpenseRow({ e, onClick }: { e: Expense; onClick: () => void }) 
     <button onClick={onClick} className="flex min-h-16 w-full items-center gap-3 px-3 py-2.5 text-left transition active:scale-[0.99] active:bg-soft">
       <span className="relative">
         <IconTile color={cat.color} light={cat.light}>
-          {cat.emoji}
+          <CategoryIcon id={cat.id} size={28} />
         </IconTile>
         <span className="absolute -right-1.5 -bottom-1.5">
           <Avatar avatar={payer?.avatar} size={20} />

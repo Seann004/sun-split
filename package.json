@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "icons": "node scripts/make-icons.mjs",
-    "test:rules": "npx firebase-tools emulators:exec --only firestore --project demo-splitter \"vitest run -c vitest.rules.config.ts\"",
+    "test:rules": "npx firebase-tools emulators:exec --only firestore --project demo-sunsplit \"vitest run -c vitest.rules.config.ts\"",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -38,5 +38,10 @@
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "homepage": "https://sunsplit.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Seann004/sun-split.git"
   }
 }
