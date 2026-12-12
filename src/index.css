@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/caveat/600.css";
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-card: var(--c-card);
+  --color-card2: var(--c-card2);
+  --color-soft: var(--c-soft);
+  --color-pill: var(--c-pill);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-primary-deep: var(--c-primary-deep);
+  --color-on-primary: var(--c-on-primary);
+  --color-sage: var(--c-sage);
+  --color-sage-soft: var(--c-sage-soft);
+  --color-sun: var(--c-sun);
+  --color-lent: var(--c-lent);
+  --color-owe: var(--c-owe);
+  --font-sans: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+}
+
+/* Palette: #E24B2A vermilion, #0F1616 ink, #556F59 sage, #F3EDD1 cream, #FFFAE4 light cream */
+:root {
+  --c-bg: #f6e9cc;
+  --c-bg-top: #fbd9a6;
+  --c-card: #fffae4;
+  --c-card2: #f3edd1;
+  --c-soft: #efe6c6;
+  --c-pill: #fffae4;
+  --c-ink: #0f1616;
+  --c-muted: #5d695f;
+  --c-line: #e4d9b6;
+  --c-primary: #e24b2a;
+  --c-primary-deep: #b3361b;
+  --c-on-primary: #fffae4;
+  --c-sage: #556f59;
+  --c-sage-soft: #e1e4cc;
+  --c-sun: #f2b544;
+  --c-lent: #3f8a55;
+  --c-owe: #e24b2a;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 -2px 0 rgba(140, 90, 40, 0.06) inset,
+    0 1px 2px rgba(90, 50, 10, 0.08), 0 8px 18px -8px rgba(140, 70, 15, 0.28), 0 22px 40px -22px rgba(140, 70, 15, 0.3);
+  --shadow-raised: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 3px 0 #dccfa6, 0 8px 14px -6px rgba(140, 70, 15, 0.3);
+  --shadow-inset: inset 0 2px 4px rgba(120, 80, 30, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+  --edge-primary: #a8341c;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #0f1616;
+    --c-bg-top: #2a1f17;
+    --c-card: #1b2422;
+    --c-card2: #222d2a;
+    --c-soft: #26312e;
+    --c-pill: #3a4743;
+    --c-ink: #fffae4;
+    --c-muted: #a8b3a6;
+    --c-line: #2e3a36;
+    --c-primary: #f0663f;
+    --c-primary-deep: #c94a26;
+    --c-on-primary: #1a0f0a;
+    --c-sage: #9cbb9f;
+    --c-sage-soft: #2a3632;
+    --c-sun: #f6c35e;
+    --c-lent: #6db37e;
+    --c-owe: #ff7a55;
+
+    --shadow-card: 0 1px 0 rgba(255, 250, 228, 0.06) inset, 0 -2px 0 rgba(0, 0, 0, 0.25) inset,
+      0 10px 24px -10px rgba(0, 0, 0, 0.7), 0 24px 40px -24px rgba(0, 0, 0, 0.6);
+    --shadow-raised: 0 1px 0 rgba(255, 250, 228, 0.08) inset, 0 3px 0 #0b100f, 0 8px 14px -6px rgba(0, 0, 0, 0.6);
+    --shadow-inset: inset 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 250, 228, 0.05);
+    --edge-primary: #8f3015;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--c-bg-top) 0, var(--c-bg) 340px) no-repeat, var(--c-bg);
+    background-attachment: fixed;
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+    font-feature-settings: "tnum" 0;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* 16px minimum so iOS does not zoom on focus */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Raised 3D surface */
+  .card-3d {
+    background: linear-gradient(180deg, var(--c-card) 0%, color-mix(in oklab, var(--c-card) 88%, var(--c-card2)) 100%);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Tactile button that presses down */
+  .btn-3d {
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s;
+    box-shadow: var(--shadow-raised);
+  }
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 1px 0 #dccfa6, 0 3px 6px -4px rgba(140, 70, 15, 0.3);
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--c-primary) 80%, #ffd28a) 0%, var(--c-primary) 55%, var(--c-primary-deep) 100%);
+    color: var(--c-on-primary);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 4px 0 var(--edge-primary),
+      0 12px 22px -8px color-mix(in oklab, var(--c-primary) 60%, transparent);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 0 var(--edge-primary),
+      0 4px 10px -6px color-mix(in oklab, var(--c-primary) 60%, transparent);
+  }
+
+  /* Sunken track (segmented controls, inputs) */
+  .inset-3d {
+    background: var(--c-soft);
+    box-shadow: var(--shadow-inset);
+  }
+
+  .sphere {
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75) 0 8%, transparent 30%),
+      radial-gradient(circle at 40% 35%, var(--sphere-light) 0%, var(--sphere) 55%, var(--sphere-dark) 100%);
+    box-shadow: 0 6px 10px -4px color-mix(in oklab, var(--sphere) 55%, transparent);
+  }
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pb-sheet {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Motion */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  45% {
+    transform: translateY(-4%) scale(0.98, 1.02);
+  }
+  60% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--c-primary) 45%, transparent), 0 4px 0 var(--edge-primary),
+      0 14px 24px -8px color-mix(in oklab, var(--c-primary) 70%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 10px transparent, 0 4px 0 var(--edge-primary),
+      0 14px 24px -8px color-mix(in oklab, var(--c-primary) 70%, transparent);
+  }
+}
+@keyframes sun-rise {
+  from {
+    transform: translateY(30%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet {
+  animation: sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.05);
+}
+.animate-fade {
+  animation: fade-in 0.18s ease-out;
+}
+.rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+.bob {
+  animation: bob 3.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.blink {
+  animation: blink 4.5s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.glow {
+  animation: glow 2.6s ease-in-out infinite;
+}
+.sun-rise {
+  animation: sun-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tilt {
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .float,
+  .bob,
+  .blink,
+  .glow,
+  .sun-rise,
+  .animate-sheet {
+    animation: none !important;
+  }
+  .tilt {
+    transform: none !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
