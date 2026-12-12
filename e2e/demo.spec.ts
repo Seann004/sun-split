@@ -42,3 +42,33 @@ test('a refund lowers total spent', async ({ page }) => {
   await expect(page.getByText('Refund added')).toBeVisible();
   await expect.poll(total).not.toBe(before);
 });
+
+test('settle up warns when paying more than is owed', async ({ page }) => {
+  await page.getByRole('button', { name: 'Settle up' }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByText(/in total/)).toBeVisible();
+  await sheet.getByLabel('Amount').fill('99999');
+  await expect(sheet.getByRole('alert')).toContainText("That's more than");
+  await page.screenshot({ path: 'test-results/overpay.png' });
+  await sheet.getByRole('button', { name: /^Use / }).click();
+  await expect(sheet.getByRole('alert')).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Record payment' }).click();
+  await expect(page.getByText('All square')).toBeVisible();
+});
+
+test('swapping direction in settle up warns and can switch back', async ({ page }) => {
+  await page.getByRole('button', { name: 'Settle up' }).click();
+  const sheet = page.getByRole('dialog');
+  const amount = sheet.getByLabel('Amount');
+  const owed = await amount.inputValue();
+  expect(Number(owed)).toBeGreaterThan(0);
+
+  await sheet.getByRole('button', { name: 'Swap' }).click();
+  await expect(amount).toHaveValue('');
+  await expect(sheet.getByRole('alert')).toContainText('Wrong way round?');
+  await page.screenshot({ path: 'test-results/wrongway.png' });
+
+  await sheet.getByRole('button', { name: 'Switch direction' }).click();
+  await expect(amount).toHaveValue(owed);
+  await expect(sheet.getByRole('alert')).toHaveCount(0);
+});
